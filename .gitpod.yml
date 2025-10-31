@@ -1,0 +1,17 @@
+image: gitpod/workspace-full
+
+tasks:
+  - name: Setup Odoo
+    init: |
+      sudo apt update && sudo apt install -y python3-dev libxml2-dev libxslt1-dev libldap2-dev libsasl2-dev libtiff5-dev libjpeg8-dev libopenjp2-7-dev liblcms2-dev libwebp-dev libharfbuzz-dev libfribidi-dev libxcb1-dev python3-pip postgresql -y
+      sudo service postgresql start
+      sudo -u postgres createuser -s gitpod
+      createdb odoo
+      git clone https://github.com/odoo/odoo.git --depth 1 --branch 16.0
+      cd odoo && pip install -r requirements.txt
+    command: |
+      cd odoo
+      ./odoo-bin -r gitpod -d odoo --addons-path=addons --dev=reload --db-filter=odoo$
+ports:
+  - port: 8069
+    onOpen: open-preview
